@@ -1,0 +1,5 @@
+*.log
+!logs/minimal-crash.log
+*.dmp
+*.mdmp
+*.disabled

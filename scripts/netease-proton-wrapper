@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+rename_dll() {
+    local dll="$1"
+
+    if [[ -f "$dll" ]]; then
+        printf 'Disabling incompatible DLL: %s\n' "$dll" >&2
+        mv -f -- "$dll" "${dll}.disabled"
+    fi
+}
+
+if [[ -n "${STEAM_COMPAT_DATA_PATH:-}" ]]; then
+    rename_dll "${STEAM_COMPAT_DATA_PATH}/pfx/drive_c/Program Files (x86)/NetEase/CloudMusic/winrt_utils.dll"
+    rename_dll "${STEAM_COMPAT_DATA_PATH}/pfx/drive_c/Program Files/NetEase/CloudMusic/winrt_utils.dll"
+else
+    steam_root="${XDG_DATA_HOME:-$HOME/.local/share}/Steam/steamapps/compatdata"
+
+    if [[ -d "$steam_root" ]]; then
+        while IFS= read -r -d '' dll; do
+            rename_dll "$dll"
+        done < <(
+            find "$steam_root" -type f \
+                \( -path '*/pfx/drive_c/Program Files (x86)/NetEase/CloudMusic/winrt_utils.dll' \
+                   -o -path '*/pfx/drive_c/Program Files/NetEase/CloudMusic/winrt_utils.dll' \) \
+                -print0 2>/dev/null
+        )
+    fi
+fi
+
+exec "$@"

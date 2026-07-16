@@ -1,0 +1,18 @@
+# Sanitized excerpt from a Proton Hotfix log.
+# NetEase Cloud Music: 3.1.36.205322 (32-bit)
+# Proton: hotfix-20260710
+
+trace:loaddll:build_module Loaded L"C:\\Program Files (x86)\\NetEase\\CloudMusic\\winrt_utils.dll" at 6B820000: native
+fixme:combase:RoGetActivationFactory (L"Windows.Media.Playback.MediaPlayer", {00000035-0000-0000-c000-000000000046}, ...): semi-stub
+trace:loaddll:build_module Loaded L"C:\\windows\\system32\\windows.media.playback.mediaplayer.dll" at 6B7F0000: builtin
+fixme:mediaplayer:factory_QueryInterface {94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90} not implemented, returning E_NOINTERFACE.
+fixme:mediaplayer:get_system_media_transport_controls shell integration not implemented.
+fixme:combase:RoGetActivationFactory (L"Windows.Media.SystemMediaTransportControls", {00000035-0000-0000-c000-000000000046}, ...): semi-stub
+trace:loaddll:build_module Loaded L"C:\\windows\\system32\\windows.media.mediacontrol.dll" at 6B7C0000: builtin
+fixme:mediaplayer:media_player_QueryInterface {ee0660da-031b-4feb-bd9b-92e0a0a8d299} not implemented, returning E_NOINTERFACE.
+warn:seh:dispatch_exception backtrace: --- Exception 0xc0000005.
+trace:seh:dispatch_exception code=c0000005 (EXCEPTION_ACCESS_VIOLATION) flags=0 addr=6B823156
+trace:seh:dispatch_exception info[0]=00000000
+trace:seh:dispatch_exception info[1]=00000000
+trace:seh:dispatch_exception eip=6b823156 esp=0cf7f41c ebp=0cf7f458 eflags=00010216
+trace:seh:dispatch_exception eax=00000000 ebx=00000000 ecx=7bf4e021 edx=0cf7f440
