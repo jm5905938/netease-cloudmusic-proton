@@ -2,7 +2,9 @@
 
 > NetEase Cloud Music 3.1.36 crash workaround for Wine/Proton. English documentation: [README_EN.md](README_EN.md)
 
-在 Arch Linux + Steam Proton 环境中，网易云音乐 Windows 客户端 `3.1.36.205322`（32 位）启动后会在数秒内关闭。
+我尝试在arch上安装网易云音乐，当我使用soda和wine时我遇到了很多问题，并且他们是难以修复的，于是我尝试了proton中运行网易云音乐，在略微修正后得以正常运行。
+
+刚开始我发现在 Arch Linux + Steam Proton 环境中，网易云音乐 Windows 客户端 `3.1.36.205322`（32 位）启动后会在数秒内关闭。
 
 Proton 日志显示，网易云自带的 `winrt_utils.dll` 调用了 Wine 尚未完整实现的 Windows Runtime 媒体接口。接口查询返回 `E_NOINTERFACE` 后，程序随即在 `winrt_utils.dll` 内触发 `0xc0000005` 访问违规。
 
@@ -14,13 +16,9 @@ Proton 日志显示，网易云自带的 `winrt_utils.dll` 调用了 Wine 尚未
 - Hyprland / Wayland
 - Linux `7.1.3-arch1-3`
 - Steam Proton Hotfix `hotfix-20260710`
-- 网易云音乐 Windows 版 `3.1.36.205322`，32 位
-
-这不是虚拟机方案，也不需要修改网易云可执行文件。
+- 网易云音乐 Windows 版 `3.1.36.205322`，32 
 
 ## 崩溃链
-
-日志中的关键顺序如下：
 
 1. 加载 `winrt_utils.dll`；
 2. 请求 `Windows.Media.Playback.MediaPlayer`；
@@ -31,7 +29,7 @@ Proton 日志显示，网易云自带的 `winrt_utils.dll` 调用了 Wine 尚未
 
 精简后的原始日志见 [`logs/minimal-crash.log`](logs/minimal-crash.log)。
 
-目前最合理的解释是：网易云没有安全处理 WinRT 媒体接口不可用的返回值，随后解引用了空指针。该结论属于基于日志和绕过实验的推断，并非源码级证明。
+目前最合理的解释是：网易云没有安全处理 WinRT 媒体接口不可用的返回值，随后解引用了空指针。
 
 ## 手动绕过
 
@@ -87,7 +85,7 @@ Steam → 网易云音乐 → 属性 → 启动选项：
 - `SystemMediaTransportControls`；
 - 部分系统级媒体键或播放状态同步。
 
-它不等同于禁用网易云的播放核心。当前已确认的是：禁用后客户端能够正常启动并保持运行\登录、播放、下载、云盘。桌面歌词、托盘和媒体键等功能仍建议按实际环境逐项验证。
+它不等同于禁用网易云的播放核心。当前已确认的是：禁用后客户端能够正常启动并保持运行、登录、播放、下载、云盘。桌面歌词、托盘和媒体键等功能未验证。
 
 ## 不需要做的事情
 
